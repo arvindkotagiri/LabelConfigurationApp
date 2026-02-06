@@ -38,6 +38,7 @@ import {
   getShippingPoints,
   getProcessTypes,
   getLabels,
+  getPrinters,
 } from "../lib/api";
 
 // ---------- Types ----------
@@ -58,6 +59,7 @@ type LabelConfigPayload = {
   active: boolean;
   valid_from?: string | null; // yyyy-mm-dd
   valid_to?: string | null;   // yyyy-mm-dd
+  printer?: string | null;
 };
 
 type Props = {
@@ -92,6 +94,7 @@ export function ConfigDetailPage({ isConfigurator = true }: Props) {
     shippingPoints: RefItem[];
     processTypes: RefItem[];
     labels: RefItem[];
+    printers: RefItem[];
   }>({
     customers: [],
     plants: [],
@@ -101,6 +104,7 @@ export function ConfigDetailPage({ isConfigurator = true }: Props) {
     shippingPoints: [],
     processTypes: [],
     labels: [],
+    printers: [],
   });
 
   const [formData, setFormData] = useState<LabelConfigPayload>({
@@ -137,6 +141,7 @@ export function ConfigDetailPage({ isConfigurator = true }: Props) {
         shippingPoints,
         processTypes,
         labels,
+        printers,
       ] = await Promise.all([
         getCustomers(),
         getPlants(),
@@ -146,6 +151,7 @@ export function ConfigDetailPage({ isConfigurator = true }: Props) {
         getShippingPoints(),
         getProcessTypes(),
         getLabels(),
+        getPrinters(),
       ]);
 
       setReferenceData({
@@ -157,6 +163,7 @@ export function ConfigDetailPage({ isConfigurator = true }: Props) {
         shippingPoints,
         processTypes,
         labels,
+        printers,
       });
     } catch (e: any) {
       // keep non-blocking, but show a banner
@@ -516,6 +523,22 @@ export function ConfigDetailPage({ isConfigurator = true }: Props) {
                   >
                     <Option value="none">Any (fallback)</Option>
                     {referenceData.shippingPoints.map((x) => (
+                      <Option key={x.id} value={x.id}>
+                        {x.name}
+                      </Option>
+                    ))}
+                  </Select>
+                </FormItem>
+                <FormItem labelContent={<Label>Printer</Label>}>
+                  <Select
+                    value={formData.printer || "none"}
+                    disabled={isReadOnly}
+                    onChange={(e: any) =>
+                      setField("printer", e.detail.selectedOption?.value === "none" ? "" : e.detail.selectedOption?.value)
+                    }
+                  >
+                    <Option value="none">Any (fallback)</Option>
+                    {referenceData.printers.map((x) => (
                       <Option key={x.id} value={x.id}>
                         {x.name}
                       </Option>

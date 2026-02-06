@@ -375,7 +375,7 @@ export function LabelConfigurator() {
 
                 {/* Table card */}
                 <Card
-                    className="mt-4"
+                    className="mt-4 mb-10"
                     header={
                         <CardHeader
                             titleText="Configurations"
