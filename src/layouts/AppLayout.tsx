@@ -19,6 +19,11 @@ import { ShellBarSearch } from "@ui5/webcomponents-react";
 
 // Icons
 import "@ui5/webcomponents-icons/dist/tags.js";
+import "@ui5/webcomponents-icons/dist/shipping-status.js";
+import "@ui5/webcomponents-icons/dist/product.js";
+import "@ui5/webcomponents-icons/dist/appointment.js";
+import "@ui5/webcomponents-icons/dist/receipt.js";
+import "@ui5/webcomponents-icons/dist/supplier.js";
 // import "@ui5/webcomponents-icons/dist/file-text.js";
 import "@ui5/webcomponents-icons/dist/home.js";
 import "@ui5/webcomponents-icons/dist/grid.js";
@@ -46,6 +51,11 @@ export function AppLayout({
         const p = location.pathname;
         if (p.startsWith("/determination")) return "determination";
         if (p.startsWith("/labelConfigurator")) return "labelConfigurator";
+        if (p.startsWith("/inboundDelivery")) return "inboundDelivery";
+        if (p.startsWith("/outboundDelivery")) return "outboundDelivery";
+        if (p.startsWith("/packing")) return "packing";
+        if (p.startsWith("/picking")) return "picking";
+        if (p.startsWith("/receiving")) return "receiving";
         return "dashboard";
     }, [location.pathname]);
 
@@ -99,6 +109,11 @@ export function AppLayout({
                             if (key === "dashboard") navigate("/dashboard");
                             if (key === "labelConfigurator") navigate("/labelConfigurator");
                             if (key === "determination") navigate("/determination");
+                            if (key === "inboundDelivery") navigate("/inboundDelivery");
+                            if (key === "outboundDelivery") navigate("/outboundDelivery");
+                            if (key === "packing") navigate("/packing");
+                            if (key === "picking") navigate("/picking");
+                            if (key === "receiving") navigate("/receiving");
                         }}
                     >
                         <SideNavigationItem
@@ -119,6 +134,36 @@ export function AppLayout({
                             selected={selectedKey === "determination"}
                             data-key="determination"
                         />
+                        <SideNavigationItem
+                            icon="shipping-status"
+                            text="Inbound Delivery"
+                            selected={selectedKey === "inboundDelivery"}
+                            data-key="inboundDelivery"
+                        />
+                        <SideNavigationItem
+                            icon="supplier"
+                            text="Outbound Delivery"
+                            selected={selectedKey === "outboundDelivery"}
+                            data-key="outboundDelivery"
+                        />
+                        <SideNavigationItem
+                            icon="product"
+                            text="Packing"
+                            selected={selectedKey === "packing"}
+                            data-key="packing"
+                        />
+                        <SideNavigationItem
+                            icon="appointment"
+                            text="Picking"
+                            selected={selectedKey === "picking"}
+                            data-key="picking"
+                        />
+                        <SideNavigationItem
+                            icon="receipt"
+                            text="Receiving"
+                            selected={selectedKey === "receiving"}
+                            data-key="receiving"
+                        />
                     </SideNavigation>
                 </aside>
 
@@ -128,8 +173,6 @@ export function AppLayout({
                     </main>
                 </section>
             </div>
-
-
         </div>
     );
 }
